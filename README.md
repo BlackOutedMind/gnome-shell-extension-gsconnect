@@ -30,6 +30,22 @@ With GSConnect you can securely connect to mobile devices and other desktops to:
 Please see the **[Wiki][wiki]** for more information about
 **[Features][features]** and **[Help][help]**.
 
+## Installing This Fork on Arch Linux
+
+```sh
+git clone -b multi-control https://github.com/BlackOutedMind/gnome-shell-extension-gsconnect
+cd gnome-shell-extension-gsconnect/packaging/arch
+makepkg -si
+```
+
+It replaces the package of the official GSConnect and keeps your paired devices.
+If you installed GSConnect from extensions.gnome.org, that copy would be used
+instead, so remove it. Then sign out and in again.
+
+```sh
+gnome-extensions uninstall gsconnect@andyholmes.github.io
+```
+
 ## Screen Mirroring
 
 This fork adds *Mirror Screen* to the menu of Android devices. It opens the
