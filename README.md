@@ -66,7 +66,7 @@ nixpkgs.overlays = [
         src = builtins.fetchTree {
           type = "git";
           url = "https://github.com/BlackOutedMind/gnome-shell-extension-gsconnect";
-          ref = "mirror-screen";
+          ref = "multi-control";
           rev = "COMMIT";
         };
         mesonFlags = old.mesonFlags ++ [
@@ -78,6 +78,23 @@ nixpkgs.overlays = [
   })
 ];
 ```
+
+## Multi Control
+
+This fork also adds *Keyboard and Mouse* to the menu of Android devices, when
+the background service of [galaxy-control][galaxy-control] is installed. It uses
+the keyboard and mouse of this PC on the device.
+
+* *Share Keyboard and Mouse* turns sharing on for all devices at once. GNOME asks
+  for permission the first time. Then push the pointer past the edge of the
+  screen that leads to the device.
+* *Left of This PC* and the like tell on which side the device is.
+* *This Is …* appears when galaxy-control has another name for the device. Choose
+  the right one once.
+* *Control This Device* only appears when galaxy-control shares with
+  `--keys-only`, because GNOME does not let a menu hand over the mouse.
+
+Pair the device with `galaxy-control bluetooth --pair` in a terminal first.
 
 ## Project Status
 
@@ -114,5 +131,6 @@ See [Installing from Nightly Build][nightly-install] for installation instructio
 [needs-review]: https://github.com/GSConnect/gnome-shell-extension-gsconnect/pulls?q=is%3Apr+is%3Aopen+label%3A%22needs+review%22
 [people]: https://github.com/orgs/GSConnect/people
 [nightly-build]: https://nightly.link/GSConnect/gnome-shell-extension-gsconnect/workflows/main/main/gsconnect@andyholmes.github.io.zip
+[galaxy-control]: https://github.com/BlackOutedMind/galaxy-control
 [scrcpy]: https://github.com/Genymobile/scrcpy
 [nightly-install]: https://github.com/GSConnect/gnome-shell-extension-gsconnect/wiki/Installation#install-from-nightly-build

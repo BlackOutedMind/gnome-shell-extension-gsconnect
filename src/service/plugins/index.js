@@ -9,6 +9,7 @@ import * as contacts from './contacts.js';
 import * as findmyphone from './findmyphone.js';
 import * as mousepad from './mousepad.js';
 import * as mpris from './mpris.js';
+import * as multicontrol from './multicontrol.js';
 import * as notification from './notification.js';
 import * as ping from './ping.js';
 import * as presenter from './presenter.js';
@@ -28,6 +29,7 @@ export default {
     findmyphone,
     mousepad,
     mpris,
+    multicontrol,
     notification,
     ping,
     presenter,

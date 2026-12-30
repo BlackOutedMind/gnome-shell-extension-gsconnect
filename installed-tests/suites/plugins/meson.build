@@ -13,6 +13,7 @@ plugin_tests = [
   'FindmyphonePlugin',
   'MousepadPlugin',
   'MprisPlugin',
+  'MulticontrolPlugin',
   'NotificationPlugin',
   'PingPlugin',
   'PresenterPlugin',
