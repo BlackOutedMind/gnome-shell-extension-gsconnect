@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: GSConnect Developers https://github.com/GSConnect
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+# Build and install with `makepkg -si`. Run it again to update.
+
+_branch=multi-control
+pkgname=gnome-shell-extension-gsconnect-continuum-git
+pkgver=74
+pkgrel=1
+pkgdesc="GSConnect with screen mirroring and Samsung Multi Control"
+arch=(any)
+url="https://github.com/BlackOutedMind/gnome-shell-extension-gsconnect"
+license=(GPL-2.0-or-later)
+depends=(android-tools evolution-data-server gjs glib2 gnome-shell gsound gtk3 openssl scrcpy)
+makedepends=(git glib2-devel meson)
+optdepends=(
+  'galaxy-control: use the keyboard and mouse on devices'
+  'python-nautilus: send files from Nautilus'
+)
+provides=(gnome-shell-extension-gsconnect)
+conflicts=(gnome-shell-extension-gsconnect)
+source=("gsconnect::git+$url.git#branch=$_branch")
+sha256sums=(SKIP)
+
+pkgver() {
+  cd gsconnect
+  printf '%s.r%s.g%s' "$(sed -n "s/^  version: '\(.*\)',/\1/p" meson.build)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  rm -rf build
+  meson setup build gsconnect \
+    --prefix=/usr \
+    --libdir=lib \
+    --libexecdir=lib \
+    --buildtype=plain \
+    -Dgnome_shell_libdir=/usr/lib \
+    -Dsession_bus_services_dir=/usr/share/dbus-1/services \
+    -Dinstalled_tests=false
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir" --no-rebuild
+}

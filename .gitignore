@@ -8,3 +8,7 @@ webextension/*.zip
 /node_modules
 /package-lock.json
 
+/packaging/arch/src
+/packaging/arch/pkg
+/packaging/arch/gsconnect
+/packaging/arch/*.pkg.tar.*
