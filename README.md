@@ -30,6 +30,55 @@ With GSConnect you can securely connect to mobile devices and other desktops to:
 Please see the **[Wiki][wiki]** for more information about
 **[Features][features]** and **[Help][help]**.
 
+## Screen Mirroring
+
+This fork adds *Mirror Screen* to the menu of Android devices. It opens the
+screen in a window with [scrcpy][scrcpy], which has to be installed together
+with `adb`.
+
+Pairing in KDE Connect is not enough for this. Turn on *USB debugging* in the
+developer options of the device, connect it with a cable once, and accept the
+question on its screen. To do without the cable, either
+
+* pair the computer under *Wireless debugging* in the developer options, with
+  `adb pair`, or
+* run `adb tcpip 5555` while the cable is connected. This lasts until the device
+  restarts.
+
+The device is recognized by its IP address, so it has to be connected to
+GSConnect over the network rather than Bluetooth. Options for scrcpy can be set
+for each device:
+
+```sh
+dconf write /org/gnome/shell/extensions/gsconnect/device/DEVICE_ID/plugin/scrcpy/options "['--max-size=1600']"
+```
+
+`dconf list /org/gnome/shell/extensions/gsconnect/device/` lists the IDs.
+
+On NixOS, this overlay replaces the official GSConnect with this branch and
+brings scrcpy and `adb` along:
+
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    gnomeExtensions = prev.gnomeExtensions // {
+      gsconnect = prev.gnomeExtensions.gsconnect.overrideAttrs (old: {
+        src = builtins.fetchTree {
+          type = "git";
+          url = "https://github.com/BlackOutedMind/gnome-shell-extension-gsconnect";
+          ref = "mirror-screen";
+          rev = "COMMIT";
+        };
+        mesonFlags = old.mesonFlags ++ [
+          "-Dadb_path=${final.lib.getExe' final.android-tools "adb"}"
+          "-Dscrcpy_path=${final.lib.getExe final.scrcpy}"
+        ];
+      });
+    };
+  })
+];
+```
+
 ## Project Status
 
 GSConnect is now under the GitHub organisation [GSConnect][gsconnect-org].
@@ -65,4 +114,5 @@ See [Installing from Nightly Build][nightly-install] for installation instructio
 [needs-review]: https://github.com/GSConnect/gnome-shell-extension-gsconnect/pulls?q=is%3Apr+is%3Aopen+label%3A%22needs+review%22
 [people]: https://github.com/orgs/GSConnect/people
 [nightly-build]: https://nightly.link/GSConnect/gnome-shell-extension-gsconnect/workflows/main/main/gsconnect@andyholmes.github.io.zip
+[scrcpy]: https://github.com/Genymobile/scrcpy
 [nightly-install]: https://github.com/GSConnect/gnome-shell-extension-gsconnect/wiki/Installation#install-from-nightly-build

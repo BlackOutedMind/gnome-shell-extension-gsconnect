@@ -21,4 +21,6 @@ export default {
     SSHADD_PATH: '@SSHADD_PATH@',
     SSHKEYGEN_PATH: '@SSHKEYGEN_PATH@',
     FFMPEG_PATH: '@FFMPEG_PATH@',
+    ADB_PATH: '@ADB_PATH@',
+    SCRCPY_PATH: '@SCRCPY_PATH@',
 };

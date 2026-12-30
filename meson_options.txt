@@ -58,6 +58,20 @@ option(
   description: 'Absolute path to ssh-keygen binary'
 )
 
+option(
+  'adb_path',
+  type: 'string',
+  value: 'adb',
+  description: 'Absolute path to adb binary'
+)
+
+option(
+  'scrcpy_path',
+  type: 'string',
+  value: 'scrcpy',
+  description: 'Absolute path to scrcpy binary'
+)
+
 # Nautilus/Nemo Python extension installation
 option(
   'nautilus',

@@ -316,6 +316,10 @@ const Device = GObject.registerClass({
             if (meta.incomingCapabilities.some(t => outgoing.includes(t)) ||
                 meta.outgoingCapabilities.some(t => incoming.includes(t)))
                 supported.push(name);
+
+            // Some plugins only need to know what kind of device it is
+            else if (meta.isSupported?.(packet.body))
+                supported.push(name);
         }
 
         // Only write GSettings if something has changed
